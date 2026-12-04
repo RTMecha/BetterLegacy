@@ -970,24 +970,26 @@ namespace BetterLegacy.Menus.UI.Popups
             // handle kicking
             if (ProjectArrhythmia.State.IsHosting && member.Id != RTSteamManager.inst.steamUser.steamID)
             {
-                var kickObj = Creator.NewUIObject("kick", gameObject.transform);
-                RectValues.RightAnchored.AssignToRectTransform(kickObj.transform.AsRT());
-                var kickObjImage = kickObj.AddComponent<Image>();
-                var kickObjX = Creator.NewUIObject("x", kickObj.transform);
-                var kickObjXImage = kickObjX.AddComponent<Image>();
-                kickObjXImage.sprite = closeSprite;
-
-                EditorThemeManager.ApplyGraphic(kickObjImage, ThemeGroup.Delete, true);
-                EditorThemeManager.ApplyGraphic(kickObjXImage, ThemeGroup.Delete_Text);
-
-                kickObj.AddComponent<Button>().onClick.AddListener(() =>
+                var kick = Creator.NewUIObject("kick", gameObject.transform);
+                RectValues.RightAnchored.AssignToRectTransform(kick.transform.AsRT());
+                var kickImage = kick.AddComponent<Image>();
+                var kickButton = kick.AddComponent<Button>();
+                kickButton.image = kickImage;
+                kickButton.onClick.AddListener(() =>
                 {
+                    if (!Transport.Instance || !Transport.Instance.steamIDToNetID.TryGetValue(member.Id, out int clientID))
+                        return;
                     SteamLobbyManager.Log($"Kicking user: {member.Id}\n" +
                         $"Name: {member.Name}\n" +
                         $"Nickname: {member.Nickname}");
-                    if (Transport.Instance && Transport.Instance.steamIDToNetID.TryGetValue(member.Id, out int clientID))
-                        NetworkManager.inst.KickClient(clientID);
+                    NetworkManager.inst.KickClient(clientID);
+                    SteamLobbyManager.inst.SendSystemChatMessage($"{member.Name} ({member.Id}) was kicked.");
                 });
+
+                var kickLabel = GenerateText(gameObject.transform, "Kick", RectValues.FullAnchored.SizeDelta(-12f, 0f));
+
+                EditorThemeManager.ApplyGraphic(kickImage, ThemeGroup.Delete, true);
+                EditorThemeManager.ApplyGraphic(kickLabel, ThemeGroup.Delete_Text);
             }
         }
 
