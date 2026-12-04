@@ -4,6 +4,7 @@ using UnityEngine;
 
 using BetterLegacy.Core.Data.Beatmap;
 using BetterLegacy.Core.Helpers;
+using BetterLegacy.Core.Runtime;
 using BetterLegacy.Core.Runtime.Objects.Visual;
 using BetterLegacy.Editor.Data.Elements;
 
@@ -96,6 +97,13 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
 
                 var assetPath = AssetPack.GetFile(value);
                 var path = RTFile.FileExists(assetPath) ? assetPath : RTFile.CombinePaths(RTFile.BasePath, value);
+
+                if (RTLevel.Current && RTLevel.Current.textureCache.TryFind(x => x.path == path && x.filterMode == filterMode && x.wrapMode == wrapMode, out var textureCache))
+                {
+                    cache.SetImage(textureCache.texture, textureOffset, textureScale, filterMode, wrapMode);
+                    return;
+                }
+
                 if (!RTFile.FileExists(path))
                 {
                     cache.SetImage(LegacyPlugin.PALogoSprite.texture, textureOffset, textureScale, filterMode, wrapMode);
@@ -151,13 +159,23 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
 
                 var path = RTFile.CombinePaths(RTFile.BasePath, value);
 
+                if (RTLevel.Current && RTLevel.Current.textureCache.TryFind(x => x.path == path && x.filterMode == filterMode && x.wrapMode == wrapMode, out var cache))
+                {
+                    imageObject.SetTexture(cache.texture, filterMode, wrapMode);
+                    return;
+                }
+
                 if (!RTFile.FileExists(path))
                 {
                     imageObject.SetDefaultSprite();
                     return;
                 }
 
-                CoroutineHelper.StartCoroutine(AlephNetwork.DownloadImageTexture("file://" + path, callback: texture2D => imageObject.SetTexture(texture2D, filterMode, wrapMode), onError: imageObject.SetDefaultSprite));
+                CoroutineHelper.StartCoroutine(AlephNetwork.DownloadImageTexture("file://" + path, callback: texture2D =>
+                {
+                    imageObject.SetTexture(texture2D, filterMode, wrapMode);
+                    RTLevel.Current.textureCache.Add(new TextureCache(path, texture2D, imageObject.spriteRenderer.sprite, filterMode, wrapMode));
+                }, onError: imageObject.SetDefaultSprite));
             }
             else if (beatmapObject.runtimeObject.visualObject is SolidObject solidObject && solidObject.renderer)
             {
@@ -176,6 +194,13 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
 
                 var assetPath = AssetPack.GetFile(value);
                 var path = RTFile.FileExists(assetPath) ? assetPath : RTFile.CombinePaths(RTFile.BasePath, value);
+
+                if (RTLevel.Current && RTLevel.Current.textureCache.TryFind(x => x.path == path && x.filterMode == filterMode && x.wrapMode == wrapMode, out var cache))
+                {
+                    renderer.material.SetTexture("_MainTex", cache.texture);
+                    return;
+                }
+
                 if (!RTFile.FileExists(path))
                     return;
 
@@ -190,6 +215,7 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
                         var renderer = solidObject.renderer;
                         if (renderer)
                             renderer.material.SetTexture("_MainTex", texture2D);
+                        RTLevel.Current.textureCache.Add(new TextureCache(path, texture2D, null, filterMode, wrapMode));
                     }));
             }
         }

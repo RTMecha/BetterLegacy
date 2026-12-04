@@ -96,6 +96,11 @@ namespace BetterLegacy.Core.Runtime
         public Dictionary<string, string> variables = new Dictionary<string, string>();
 
         /// <summary>
+        /// The texture cache.
+        /// </summary>
+        public List<TextureCache> textureCache = new List<TextureCache>();
+
+        /// <summary>
         /// If the runtime level is loaded.
         /// </summary>
         public static bool Loaded { get; private set; }
@@ -437,7 +442,10 @@ namespace BetterLegacy.Core.Runtime
 
             threadedTickRunner?.Dispose();
             threadedTickRunner = null;
-
+            foreach (var cache in textureCache)
+                CoreHelper.Destroy(cache.texture);
+            textureCache.Clear();
+            CoreHelper.Cleanup();
             Loaded = false;
         }
 

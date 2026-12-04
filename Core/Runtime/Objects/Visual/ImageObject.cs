@@ -120,13 +120,23 @@ namespace BetterLegacy.Core.Runtime.Objects.Visual
                 // get the full path
                 RTFile.CombinePaths(RTFile.BasePath, text);
 
+            if (RTLevel.Current && RTLevel.Current.textureCache.TryFind(x => x.path == path, out var cache))
+            {
+                SetTexture(cache.texture);
+                return;
+            }
+
             if (!RTFile.FileExists(path))
             {
                 SetDefaultSprite();
                 return;
             }
 
-            CoroutineHelper.StartCoroutine(AlephNetwork.DownloadImageTexture("file://" + path, callback: SetTexture, onError: SetDefaultSprite));
+            CoroutineHelper.StartCoroutine(AlephNetwork.DownloadImageTexture("file://" + path, callback: texture =>
+            {
+                SetTexture(texture);
+                RTLevel.Current.textureCache.Add(new TextureCache(path, texture));
+            }, onError: SetDefaultSprite));
         }
 
         /// <summary>
