@@ -126,6 +126,8 @@ namespace BetterLegacy.Configs
 
         public Setting<bool> AllowControllerIfSinglePlayer { get; set; }
 
+        public Setting<bool> PreventControlInversion { get; set; }
+
         #endregion
 
         #endregion
@@ -175,6 +177,7 @@ namespace BetterLegacy.Configs
             AllowControllerIfSinglePlayer = Bind(this, CONTROLS, "Allow Controller If Single Player", true, "If controller should be usable on singleplayer.");
             PlayerShootControl = BindEnum(this, CONTROLS, "Shoot Control", InputControlType.Action3, "Controller button to press to shoot. Requires restart if changed.");
             PlayerShootKey = BindEnum(this, CONTROLS, "Shoot Key", Key.C, "Keyboard key to press to shoot. Requires restart if changed.");
+            PreventControlInversion = Bind(this, CONTROLS, "Prevent Control Inversion", false, "If the player's movement controls should rotate with the camera.");
 
             #endregion
 
