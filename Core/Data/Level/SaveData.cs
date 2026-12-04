@@ -168,7 +168,6 @@ namespace BetterLegacy.Core.Data.Level
 
             if (jn["lp"] != null)
                 LastPlayed = DateTime.ParseExact(jn["lp"], LegacyPlugin.DATE_TIME_FORMAT, null);
-
         }
 
         /// <summary>
