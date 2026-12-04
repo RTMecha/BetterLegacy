@@ -2,6 +2,7 @@
 ## Features
 ### Core
 - Lobbies can now have passwords.
+- When playing a level in a lobby, the level will be cached so on replay it won't take as long to load.
 
 -------------------------------------------------------------------
 
