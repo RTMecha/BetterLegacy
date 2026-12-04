@@ -568,7 +568,7 @@ namespace BetterLegacy.Core.Helpers
                     objectKeyframeElements.Add(new ButtonElement("Reference Keyframe", () =>
                     {
                         var ids = EditorTimeline.GetKeyframeReference(timelineKeyframe, animatable, out var count);
-                        SteamLobbyManager.inst.SendChatMessage($"{RTSteamManager.inst.steamUser.name} has referenced {count} keyframe{(count == 1 ? string.Empty : "s")}.", ChatMessageKind.System, null, ReferenceKind.Keyframes, ids);
+                        SteamLobbyManager.inst.SendChatMessage($"{RTSteamManager.inst?.steamUser?.name} has referenced {count} keyframe{(count == 1 ? string.Empty : "s")}.", ChatMessageKind.System, null, ReferenceKind.Keyframes, ids);
                     }));
                 }
                 EditorContextMenu.inst.ShowContextMenu(objectKeyframeElements);
@@ -610,7 +610,7 @@ namespace BetterLegacy.Core.Helpers
                     eventKeyframeElements.Add(new ButtonElement("Reference Keyframe", () =>
                     {
                         var ids = EditorTimeline.GetKeyframeReference(timelineKeyframe, null, out var count);
-                        SteamLobbyManager.inst.SendChatMessage($"{RTSteamManager.inst.steamUser.name} has referenced {count} keyframe{(count == 1 ? string.Empty : "s")}.", ChatMessageKind.System, null, ReferenceKind.Keyframes, ids);
+                        SteamLobbyManager.inst.SendChatMessage($"{RTSteamManager.inst?.steamUser?.name} has referenced {count} keyframe{(count == 1 ? string.Empty : "s")}.", ChatMessageKind.System, null, ReferenceKind.Keyframes, ids);
                     }));
                 }
                 EditorContextMenu.inst.ShowContextMenu(eventKeyframeElements);

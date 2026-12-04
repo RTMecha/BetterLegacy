@@ -354,7 +354,7 @@ namespace BetterLegacy.Core.Runtime
 
                             if (LevelManager.Levels.TryFind(x => x.id == endLevelData, out Level level))
                                 LevelManager.Play(level);
-                            else if (RTSteamManager.inst.Levels.TryFind(x => x.id == endLevelData, out Level steamLevel))
+                            else if (RTSteamManager.inst && RTSteamManager.inst.Initialized && RTSteamManager.inst.Levels.TryFind(x => x.id == endLevelData, out Level steamLevel))
                                 LevelManager.Play(steamLevel);
 
                             break;

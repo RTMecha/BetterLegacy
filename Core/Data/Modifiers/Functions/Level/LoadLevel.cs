@@ -135,7 +135,7 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
                         var entryLevelIndex = levelCollection.EntryLevelIndex;
                         if (!string.IsNullOrEmpty(levelID) && LevelManager.Levels.TryFindIndex(x => x && x.id == levelID, out int arcadeLevelIndex))
                             entryLevelIndex = arcadeLevelIndex;
-                        if (!string.IsNullOrEmpty(levelID) && RTSteamManager.inst.Levels.TryFindIndex(x => x && x.id == levelID, out int steamLevelIndex))
+                        if (!string.IsNullOrEmpty(levelID) && RTSteamManager.inst && RTSteamManager.inst.Initialized && RTSteamManager.inst.Levels.TryFindIndex(x => x && x.id == levelID, out int steamLevelIndex))
                             entryLevelIndex = steamLevelIndex;
 
                         if (entryLevelIndex < 0)

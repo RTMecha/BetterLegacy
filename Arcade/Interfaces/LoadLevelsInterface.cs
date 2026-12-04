@@ -224,6 +224,7 @@ namespace BetterLegacy.Arcade.Interfaces
                 yield break;
             }
 
+            var count = 0;
             var sw = CoreHelper.StartNewStopwatch();
             currentlyLoading = true;
             ArcadeHelper.fromLevel = false;
@@ -333,6 +334,8 @@ namespace BetterLegacy.Arcade.Interfaces
 
                         if (ProjectArrhythmia.State.IsHosting && SteamLobbyManager.inst && SteamLobbyManager.inst.LobbySettings && SteamLobbyManager.inst.LobbySettings.CanViewLevels)
                             NetworkFunction.SendArcadeLevel(level);
+
+                        count++;
                     }
                     catch (Exception ex)
                     {
@@ -345,7 +348,7 @@ namespace BetterLegacy.Arcade.Interfaces
                 CoreHelper.Log($"Finished loading Arcade levels at {sw.Elapsed}");
             }
 
-            if (loadSteam)
+            if (loadSteam && RTSteamManager.inst && RTSteamManager.inst.Initialized)
             {
                 bool set = false;
                 yield return CoroutineHelper.StartCoroutine(RTSteamManager.inst.GetSubscribedItems((Level level, int i) =>
@@ -359,6 +362,7 @@ namespace BetterLegacy.Arcade.Interfaces
                     UpdateInfo(level.icon, $"Steam: Loading {Path.GetFileName(RTFile.RemoveEndSlash(level.path))}", i);
                     if (ProjectArrhythmia.State.IsHosting && SteamLobbyManager.inst && SteamLobbyManager.inst.LobbySettings && SteamLobbyManager.inst.LobbySettings.CanViewLevels)
                         NetworkFunction.SendSteamLevel(level);
+                    count++;
                 }));
 
                 if (!currentlyLoading)
@@ -371,8 +375,8 @@ namespace BetterLegacy.Arcade.Interfaces
             }
 
             LevelManager.Sort(ArcadeConfig.Instance.LocalLevelOrderby.Value, ArcadeConfig.Instance.LocalLevelAscend.Value);
-
-            RTSteamManager.inst.Levels = LevelManager.SortLevels(RTSteamManager.inst.Levels, ArcadeConfig.Instance.SteamLevelOrderby.Value, ArcadeConfig.Instance.SteamLevelAscend.Value);
+            if (RTSteamManager.inst && RTSteamManager.inst.Initialized)
+                RTSteamManager.inst.Levels = LevelManager.SortLevels(RTSteamManager.inst.Levels, ArcadeConfig.Instance.SteamLevelOrderby.Value, ArcadeConfig.Instance.SteamLevelAscend.Value);
 
             if (ProjectArrhythmia.State.IsHosting)
             {
@@ -416,7 +420,7 @@ namespace BetterLegacy.Arcade.Interfaces
             }
 
             sw.Stop();
-            CoreHelper.Log($"Total levels: {LevelManager.Levels.Union(RTSteamManager.inst.Levels).Count()}\nTime taken: {sw.Elapsed}");
+            CoreHelper.Log($"Total levels: {count}\nTime taken: {sw.Elapsed}");
             sw = null;
 
             currentlyLoading = false;

@@ -261,7 +261,8 @@ namespace BetterLegacy.Configs
 
         void SteamLevelSortChanged()
         {
-            RTSteamManager.inst.Levels = LevelManager.SortLevels(RTSteamManager.inst.Levels, SteamLevelOrderby.Value, SteamLevelAscend.Value);
+            if (RTSteamManager.inst && RTSteamManager.inst.Initialized)
+                RTSteamManager.inst.Levels = LevelManager.SortLevels(RTSteamManager.inst.Levels, SteamLevelOrderby.Value, SteamLevelAscend.Value);
 
             if (ArcadeInterface.Current && ArcadeInterface.CurrentTab == ArcadeInterface.Tab.Steam)
             {

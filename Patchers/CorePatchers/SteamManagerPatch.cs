@@ -2,6 +2,7 @@
 
 using HarmonyLib;
 
+using BetterLegacy.Configs;
 using BetterLegacy.Core.Managers;
 
 namespace BetterLegacy.Patchers
@@ -27,6 +28,8 @@ namespace BetterLegacy.Patchers
             {
                 Debug.LogError("[Steamworks.NET] failed");
             }
+            if (!CoreConfig.Instance.InitSteam.Value)
+                return false;
             RTSteamManager.Init();
             NetworkManager.Init();
             SteamLobbyManager.Init();

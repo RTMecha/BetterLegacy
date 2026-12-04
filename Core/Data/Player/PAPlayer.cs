@@ -301,7 +301,7 @@ namespace BetterLegacy.Core.Data.Player
         {
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.SET_PLAYER_MODEL,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(id),
                     playerModel);
 
@@ -492,7 +492,7 @@ namespace BetterLegacy.Core.Data.Player
             Health = GetDefaultHealth();
             if (IsLocalPlayer && ProjectArrhythmia.State.IsInLobby)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_RESET_HEALTH,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(id));
         }
 

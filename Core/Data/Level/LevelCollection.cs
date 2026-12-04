@@ -424,7 +424,7 @@ namespace BetterLegacy.Core.Data.Level
                 levelInfo.level = NewCollectionLevel(arcadeLevel.path, this);
 
             // load via workshop ID
-            else if (levelInfo.workshopID != null && RTSteamManager.inst.Levels.TryFind(x => x.id == levelInfo.workshopID, out Level steamLevel))
+            else if (levelInfo.workshopID != null && RTSteamManager.inst && RTSteamManager.inst.Levels.TryFind(x => x.id == levelInfo.workshopID, out Level steamLevel))
                 levelInfo.level = NewCollectionLevel(steamLevel.path, this);
 
             if (levelInfo.level)
@@ -569,7 +569,7 @@ namespace BetterLegacy.Core.Data.Level
             }
             else if (!string.IsNullOrEmpty(levelInfo.workshopID))
             {
-                if (!RTSteamManager.inst.Initialized)
+                if (!RTSteamManager.inst || !RTSteamManager.inst.Initialized)
                 {
                     CoreHelper.Log($"Steam was not initialized. Please open Steam.");
                     onDownload?.Invoke(null);

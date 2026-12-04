@@ -1115,7 +1115,7 @@ namespace BetterLegacy.Arcade.Interfaces
                         break;
                     } // Queue
                 case 4: {
-                        if (!RTSteamManager.inst.Initialized)
+                        if (!RTSteamManager.inst || !RTSteamManager.inst.Initialized)
                         {
                             elements.Add(new MenuText
                             {

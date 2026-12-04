@@ -160,6 +160,11 @@ namespace BetterLegacy.Configs
 
         public Setting<KeyCode> OpenLobbyKey { get; set; }
 
+        /// <summary>
+        /// If Steam should be connected. Requires restart when changed.
+        /// </summary>
+        public Setting<bool> InitSteam { get; set; }
+
         #endregion
 
         #region User
@@ -439,6 +444,7 @@ namespace BetterLegacy.Configs
             PlayPauseCountdown = Bind(this, GAME, "Play Pause Countdown", true, "If resuming the game starts a countdown. With this off, the game immediately unpauses.");
             ShowPauseTimeSlider = Bind(this, GAME, "Show Pause Time Slider", false, "If the pause menu should display a slider that can set the level time. Only displays in zen mode. (only recommended for animation levels)");
             OpenLobbyKey = BindEnum(this, GAME, "Open Lobby Key", KeyCode.F8, "The key to press to open the Lobby Manager.");
+            InitSteam = Bind(this, GAME, "Connect Steam", true, "If Steam should be connected. Requires restart when changed.");
 
             #endregion
 

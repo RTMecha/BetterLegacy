@@ -1389,7 +1389,7 @@ namespace BetterLegacy.Core.Components.Player
 
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer && (!ProjectArrhythmia.State.InEditor || !EditorLevelManager.inst.loadingLevel))
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.SET_PLAYER_POSITION, sendType: SteamworksFacepunch.Data.SendType.Unreliable,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id),
                     new NetworkFunction.Vector2Parameter(rb.position),
                     new NetworkFunction.FloatParameter(rb.transform.localEulerAngles.z));
@@ -1732,21 +1732,23 @@ namespace BetterLegacy.Core.Components.Player
                 var x = !LockXMovement ? Core.Input.Move.Vector.x : 0f;
                 var y = !LockYMovement ? Core.Input.Move.Vector.y : 0f;
                 var pitch = MultiplyByPitch ? CoreHelper.ForwardPitch : 1f;
+                var vector = new Vector2(x, y);
+                if (PlayerConfig.Instance.PreventControlInversion.Value && RTLevel.Cameras.FG)
+                    vector = RTMath.Rotate(vector, RTLevel.Cameras.FG.transform.rotation.eulerAngles.z);
 
-                if (x != 0f)
+                if (vector.x != 0f)
                 {
-                    lastMoveHorizontal = x;
-                    if (y == 0f)
+                    lastMoveHorizontal = vector.x;
+                    if (vector.y == 0f)
                         lastMoveVertical = 0f;
                 }
-                if (y != 0f)
+                if (vector.y != 0f)
                 {
-                    lastMoveVertical = y;
-                    if (x == 0f)
+                    lastMoveVertical = vector.y;
+                    if (vector.x == 0f)
                         lastMoveHorizontal = 0f;
                 }
 
-                Vector2 vector;
                 if (isBoosting)
                 {
                     vector = new Vector2(lastMoveHorizontal, lastMoveVertical);
@@ -1761,7 +1763,6 @@ namespace BetterLegacy.Core.Components.Player
                 }
                 else
                 {
-                    vector = new Vector2(x, y);
                     if (vector.magnitude > 1f)
                         vector = vector.normalized;
 
@@ -2213,7 +2214,7 @@ namespace BetterLegacy.Core.Components.Player
 
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_HEAL,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id),
                     new NetworkFunction.IntParameter(health));
 
@@ -2241,7 +2242,7 @@ namespace BetterLegacy.Core.Components.Player
 
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_HIT,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id),
                     new NetworkFunction.IntParameter(damage));
 
@@ -2271,7 +2272,7 @@ namespace BetterLegacy.Core.Components.Player
 
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_HIT,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id),
                     new NetworkFunction.IntParameter(0));
 
@@ -2310,7 +2311,7 @@ namespace BetterLegacy.Core.Components.Player
 
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_BOOST,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id));
 
             startBoostTime = Time.time;
@@ -2356,7 +2357,7 @@ namespace BetterLegacy.Core.Components.Player
             StartCoroutine(BoostCancel((num < minBoostTime) ? (minBoostTime - num) : 0f));
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_BOOST_STOP,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id));
         }
 
@@ -2779,7 +2780,7 @@ namespace BetterLegacy.Core.Components.Player
         {
             if (ProjectArrhythmia.State.IsOnlineMultiplayer && Core && Core.IsLocalPlayer)
                 NetworkManager.inst.RunFunction(NetworkFunction.Group.Player, NetworkFunction.PLAYER_KILL,
-                    new NetworkFunction.ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new NetworkFunction.ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new NetworkFunction.StringParameter(Core.id));
 
             if (RTBeatmap.Current)

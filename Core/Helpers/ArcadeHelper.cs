@@ -392,7 +392,10 @@ namespace BetterLegacy.Core.Helpers
                     var jnQueue = jn["queue"][i];
 
                     var hasLocal = LevelManager.Levels.TryFindIndex(x => x.id == jnQueue["id"], out int localIndex);
-                    var hasSteam = RTSteamManager.inst.Levels.TryFindIndex(x => x.id == jnQueue["id"], out int steamIndex);
+                    var hasSteam = false;
+                    var steamIndex = 0;
+                    if (RTSteamManager.inst && RTSteamManager.inst.Initialized)
+                        hasSteam = RTSteamManager.inst.Levels.TryFindIndex(x => x.id == jnQueue["id"], out steamIndex);
 
                     if ((hasLocal || hasSteam) && !LevelManager.ArcadeQueue.Has(x => x.id == jnQueue["id"]))
                     {

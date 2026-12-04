@@ -307,7 +307,7 @@ namespace BetterLegacy.Core.Data.Network
         public static void SetClientUnloaded() => NetworkManager.inst.RunFunction(SET_CLIENT_UNLOADED);
 
         public static void SetClientLoaded() => NetworkManager.inst.RunFunction(SET_LOADED,
-            new ULongParameter(RTSteamManager.inst.steamUser.steamID));
+            new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0));
 
         public static void RequestHost(string message) => NetworkManager.inst.RunFunction(REQUEST_HOST, new StringParameter(message));
 
@@ -336,16 +336,16 @@ namespace BetterLegacy.Core.Data.Network
         #region Player
 
         public static void SetPlayerHealth(string id, int health) => NetworkManager.inst.RunFunction(Group.Player, SET_PLAYER_HEALTH,
-                    new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                    new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                     new StringParameter(id),
                     new IntParameter(health));
 
         public static void SendPlayerSettings() => NetworkManager.inst.RunFunction(Group.Player, SEND_PLAYER_SETTINGS,
-            new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+            new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
             new PacketList<PlayerSettings>(PlayerManager.inst.playerSettings));
 
         public static void SendPlayerInputReady() => NetworkManager.inst.RunFunction(Group.Player, SEND_PLAYER_INPUT_READY,
-            new ULongParameter(RTSteamManager.inst.steamUser.steamID));
+            new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0));
         #endregion
 
         #region Interface
@@ -455,7 +455,7 @@ namespace BetterLegacy.Core.Data.Network
                 );
         }
         public static void RequestLevelData(string levelId) => NetworkManager.inst.RunFunction(Group.Game, REQUEST_LEVEL_DATA,
-            new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+            new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
             new StringParameter(levelId));
         public static void SendLevelData(SteamId steamId, string levelId, string hash, byte[] bytes) => NetworkManager.inst.RunFunction(Group.Game, SEND_LEVEL_DATA, steamId,
             new StringParameter(levelId),
@@ -528,7 +528,7 @@ namespace BetterLegacy.Core.Data.Network
             if (!NetworkPermissions.ClientAllows(x => x.CanEditObjects) || (updateContext == ObjectContext.MODIFIERS && !NetworkPermissions.ClientAllows(x => x.CanUseModifiers)))
                 return;
             NetworkManager.inst.RunFunction(Group.Editor, EDIT_BEATMAP_OBJECT,
-                new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                 beatmapObject,
                 new StringParameter(updateContext),
                 new BoolParameter(updateTimelineContext));
@@ -539,7 +539,7 @@ namespace BetterLegacy.Core.Data.Network
             if (prefabObject == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanExpandPrefabs))
                 return;
             NetworkManager.inst.RunFunction(Group.Editor, EDIT_PREFAB_OBJECT,
-                new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                 prefabObject,
                 new StringParameter(updateContext));
         }
@@ -555,7 +555,7 @@ namespace BetterLegacy.Core.Data.Network
             if (prefab == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanExpandPrefabs))
                 return;
             NetworkManager.inst.RunFunction(Group.Editor, UPDATE_PREFAB,
-                new ULongParameter(RTSteamManager.inst.steamUser.steamID),
+                new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0),
                 prefab);
         }
         public static void ReconcilePrefabs(string joinedIDs) => NetworkManager.inst.RunFunction(Group.Editor, RECONCILE_PREFABS, SendType.Unreliable,
@@ -619,32 +619,32 @@ namespace BetterLegacy.Core.Data.Network
         public static void CreateMarker(Marker marker)
         {
             if (marker == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditMarkers)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_MARKER, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(marker.id), marker);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_MARKER, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(marker.id), marker);
         }
         public static void EditMarker(Marker marker)
         {
             if (marker == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditMarkers)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, EDIT_MARKER, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(marker.id), marker);
+            NetworkManager.inst.RunFunction(Group.Editor, EDIT_MARKER, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(marker.id), marker);
         }
         public static void DeleteMarker(string id)
         {
             if (string.IsNullOrEmpty(id) || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditMarkers)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, DELETE_MARKER, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(id));
+            NetworkManager.inst.RunFunction(Group.Editor, DELETE_MARKER, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(id));
         }
         public static void CreateBackgroundObject(BackgroundObject backgroundObject)
         {
             if (backgroundObject == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_BACKGROUND_OBJECT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), backgroundObject);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_BACKGROUND_OBJECT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), backgroundObject);
         }
         public static void EditBackgroundObject(BackgroundObject backgroundObject)
         {
             if (backgroundObject == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, EDIT_BACKGROUND_OBJECT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), backgroundObject);
+            NetworkManager.inst.RunFunction(Group.Editor, EDIT_BACKGROUND_OBJECT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), backgroundObject);
         }
         public static void CreateEventKeyframe(int type, EventKeyframe eventKeyframe)
         {
             if (eventKeyframe == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllowsEvent(type)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_EVENT_KEYFRAME, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new IntParameter(type), new StringParameter(eventKeyframe.id), eventKeyframe);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_EVENT_KEYFRAME, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new IntParameter(type), new StringParameter(eventKeyframe.id), eventKeyframe);
         }
         public static void EditEventKeyframe(int type, EventKeyframe eventKeyframe)
         {
@@ -656,62 +656,62 @@ namespace BetterLegacy.Core.Data.Network
         {
             if (string.IsNullOrEmpty(id) || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllowsEvent(type)) return;
             int index = GameData.Current && type >= 0 && type < GameData.Current.events.Count ? GameData.Current.events[type].FindIndex(x => x.id == id) : -1;
-            NetworkManager.inst.RunFunction(Group.Editor, DELETE_EVENT_KEYFRAME, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new IntParameter(type), new StringParameter(id), new IntParameter(index));
+            NetworkManager.inst.RunFunction(Group.Editor, DELETE_EVENT_KEYFRAME, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new IntParameter(type), new StringParameter(id), new IntParameter(index));
         }
         public static void SetBinCount(int count)
         {
             if (NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, SET_BIN_COUNT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new IntParameter(count));
+            NetworkManager.inst.RunFunction(Group.Editor, SET_BIN_COUNT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new IntParameter(count));
         }
         public static void SetMetaData(MetaData metaData)
         {
             if (metaData == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditMetaData)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, SET_META_DATA, new ULongParameter(RTSteamManager.inst.steamUser.steamID), metaData);
+            NetworkManager.inst.RunFunction(Group.Editor, SET_META_DATA, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), metaData);
         }
         public static void CreateAchievement(Achievement achievement)
         {
             if (achievement == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditAchievements)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), achievement);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), achievement);
         }
         public static void EditAchievement(Achievement achievement)
         {
             if (achievement == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditAchievements)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, EDIT_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), achievement);
+            NetworkManager.inst.RunFunction(Group.Editor, EDIT_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), achievement);
         }
         public static void DeleteAchievement(string id)
         {
             if (string.IsNullOrEmpty(id) || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditAchievements)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, DELETE_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(id));
+            NetworkManager.inst.RunFunction(Group.Editor, DELETE_ACHIEVEMENT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(id));
         }
         public static void CreateCheckpoint(Checkpoint checkpoint)
         {
             if (checkpoint == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_CHECKPOINT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), checkpoint);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_CHECKPOINT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), checkpoint);
         }
         public static void EditCheckpoint(Checkpoint checkpoint)
         {
             if (checkpoint == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, EDIT_CHECKPOINT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), checkpoint);
+            NetworkManager.inst.RunFunction(Group.Editor, EDIT_CHECKPOINT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), checkpoint);
         }
         public static void DeleteCheckpoint(string id)
         {
             if (string.IsNullOrEmpty(id) || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, DELETE_CHECKPOINT, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(id));
+            NetworkManager.inst.RunFunction(Group.Editor, DELETE_CHECKPOINT, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(id));
         }
         public static void CreateAnimationGroup(AnimationGroup animationGroup)
         {
             if (animationGroup == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, CREATE_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst.steamUser.steamID), animationGroup);
+            NetworkManager.inst.RunFunction(Group.Editor, CREATE_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), animationGroup);
         }
         public static void EditAnimationGroup(AnimationGroup animationGroup)
         {
             if (animationGroup == null || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, EDIT_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst.steamUser.steamID), animationGroup);
+            NetworkManager.inst.RunFunction(Group.Editor, EDIT_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), animationGroup);
         }
         public static void DeleteAnimationGroup(string id)
         {
             if (string.IsNullOrEmpty(id) || NetworkManager.applyingNetworkChange || !ProjectArrhythmia.State.IsInLobby || !NetworkPermissions.ClientAllows(x => x.CanEditObjects)) return;
-            NetworkManager.inst.RunFunction(Group.Editor, DELETE_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst.steamUser.steamID), new StringParameter(id));
+            NetworkManager.inst.RunFunction(Group.Editor, DELETE_ANIMATION_GROUP, new ULongParameter(RTSteamManager.inst?.steamUser?.steamID ?? 0), new StringParameter(id));
         }
 
         #endregion
