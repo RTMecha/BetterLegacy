@@ -676,7 +676,6 @@ namespace BetterLegacy.Core.Data
 
         public int linkType = 2;
         public string link;
-        public List<string> tags = new List<string>();
 
         public DifficultyType Difficulty { get => difficulty; set => difficulty = value; }
 
