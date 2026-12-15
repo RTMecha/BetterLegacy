@@ -468,7 +468,7 @@ namespace BetterLegacy.Editor.Data.Timeline
             if (isPrefabObject && TryGetData(out PrefabObject prefabObject))
             {
                 name = prefab.name;
-                startTime = prefabObject.StartTime + prefab.offset;
+                startTime = prefabObject.StartTime + (prefabObject.Speed == 0f || prefabObject.Speed == 1f ? prefab.offset : prefab.offset / prefabObject.Speed);
 
                 image.type = Image.Type.Simple;
                 image.sprite = null;
@@ -655,11 +655,9 @@ namespace BetterLegacy.Editor.Data.Timeline
         /// </summary>
         public void RenderPosLength()
         {
-            float timeOffset = 0f;
-
-            if (isPrefabObject)
-                timeOffset = GetPrefab().offset;
-
+            var timeOffset = 0f;
+            if (isPrefabObject && TryGetData(out PrefabObject prefabObject))
+                timeOffset = prefabObject.Speed == 0f || prefabObject.Speed == 1f ? GetPrefab().offset : GetPrefab().offset / prefabObject.Speed;
             RenderPosLength(EditorManager.inst.Zoom, Length, Time + timeOffset);
         }
 
@@ -675,12 +673,8 @@ namespace BetterLegacy.Editor.Data.Timeline
 
             length = length <= EditorConfig.Instance.TimelineObjectCollapseLength.Value ? EditorConfig.Instance.TimelineObjectCollapseLength.Value * zoom : length * zoom;
 
-            if (isPrefabObject && Collapse)
-            {
-                var prefab = GetPrefab();
-                if (prefab)
-                    time -= prefab.offset;
-            }
+            if (isPrefabObject && Collapse && GetPrefab() is Prefab prefab)
+                time -= prefab.offset;
 
             rectTransform.sizeDelta = new Vector2(length, 20f);
             rectTransform.anchoredPosition = new Vector2(time * zoom, (-20 * Mathf.Clamp(Bin, 0, EditorTimeline.inst.BinCount)));

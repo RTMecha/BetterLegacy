@@ -22,8 +22,8 @@ namespace BetterLegacy.Core.Runtime.Objects
             PrefabObject = prefabObject;
             ParentRuntime = parentRuntime;
 
-            StartTime = prefabObject.StartTime + prefab.offset;
-            KillTime = prefabObject.StartTime + prefab.offset + prefabObject.SpawnDuration;
+            StartTime = prefabObject.StartTime + (prefab.offset / prefabObject.Speed);
+            KillTime = StartTime + prefabObject.SpawnDuration;
 
             CachedParentSelf = prefabObject.parentSelf;
             InitParentChain();
@@ -561,8 +561,8 @@ namespace BetterLegacy.Core.Runtime.Objects
         {
             if (!PrefabObject || !Prefab)
                 return;
-            StartTime = PrefabObject.StartTime + Prefab.offset;
-            KillTime = PrefabObject.StartTime + Prefab.offset + PrefabObject.SpawnDuration;
+            StartTime = PrefabObject.StartTime + (Prefab.offset / PrefabObject.Speed);
+            KillTime = StartTime + PrefabObject.SpawnDuration;
             PrefabObject.cachedTransform = null;
             var transform = PrefabObject.GetTransformOffset();
             Position = transform.position;

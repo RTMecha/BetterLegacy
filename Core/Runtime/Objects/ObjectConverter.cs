@@ -587,10 +587,11 @@ namespace BetterLegacy.Core.Runtime.Objects
 
         RTModifiers ToRuntimeModifiers(Prefab prefab, PrefabObject prefabObject)
         {
+            var startTime = prefabObject.StartTime + (prefab.offset / prefabObject.Speed);
             var runtimeModifiers = new RTPrefabModifiers(
                     prefabObject.modifiers, prefabObject,
-                    prefabObject.ignoreLifespan ? -SoundManager.inst.MusicLength : prefabObject.StartTime + prefab.offset,
-                    prefabObject.ignoreLifespan ? SoundManager.inst.MusicLength : prefabObject.StartTime + prefab.offset + prefabObject.SpawnDuration,
+                    prefabObject.ignoreLifespan ? -SoundManager.inst.MusicLength : startTime,
+                    prefabObject.ignoreLifespan ? SoundManager.inst.MusicLength : startTime + prefabObject.SpawnDuration,
                     runtimeLevel
                 );
             prefabObject.ParentRuntime = runtimeLevel;

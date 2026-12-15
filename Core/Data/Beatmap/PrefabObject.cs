@@ -921,7 +921,10 @@ namespace BetterLegacy.Core.Data.Beatmap
             RepeatOffsetTime = copiedInstanceData.RepeatOffsetTime;
         }
 
-        public float GetObjectLifeLength(float offset = 0.0f, bool noAutokill = false, bool collapse = false) => collapse && editorData.collapse ? 0.2f : GetObjectLifeLength(this.GetPrefab(), offset, noAutokill, collapse);
+        public float GetObjectLifeLength(float offset = 0.0f, bool noAutokill = false, bool collapse = false)
+            => collapse && editorData.collapse
+                ? EditorConfig.Instance.TimelineObjectCollapseLength.Value
+                : GetObjectLifeLength(this.GetPrefab(), offset, noAutokill, collapse);
 
         public float GetObjectLifeLength(Prefab prefab, float offset = 0.0f, bool noAutokill = false, bool collapse = false)
         {
@@ -939,18 +942,9 @@ namespace BetterLegacy.Core.Data.Beatmap
             var time = prefabables.Min(x => x.StartTime);
             length = prefabables.Max(x => x.StartTime + x.GetObjectLifeLength(offset, noAutokill, collapse) - time);
 
-            var duration = length;
-            if (RepeatCount == 0)
-                return ((duration + prefab.offset) / Speed) - prefab.offset;
-            var t = RepeatOffsetTime != 0f ? RepeatOffsetTime : 1f;
-            var timeToAdd = 0f;
-            for (int i = 0; i < RepeatCount + 1; i++)
-            {
-                duration = (length * (i + 1)) + timeToAdd;
-                timeToAdd += t;
-            }
-
-            return ((duration + prefab.offset) / Speed) - prefab.offset;
+            return RepeatCount == 0
+                ? length / Speed
+                : ((length * (RepeatCount + 1)) + ((RepeatOffsetTime != 0f ? RepeatOffsetTime : 1f) * RepeatCount)) / Speed;
         }
 
         public void UpdateDefaultTransform()

@@ -1483,18 +1483,21 @@ namespace BetterLegacy.Core.Runtime
                         if (!prefab)
                             break;
 
+                        var startTime = prefabObject.StartTime + (prefab.offset / prefabObject.Speed);
+                        var killTime = startTime + prefabObject.SpawnDuration;
+
                         if (prefabObject.runtimeModifiers)
                         {
-                            prefabObject.runtimeModifiers.StartTime = prefabObject.ignoreLifespan ? -SoundManager.inst.MusicLength : prefabObject.StartTime + prefab.offset;
-                            prefabObject.runtimeModifiers.KillTime = prefabObject.ignoreLifespan ? SoundManager.inst.MusicLength : prefabObject.StartTime + prefab.offset + prefabObject.SpawnDuration;
+                            prefabObject.runtimeModifiers.StartTime = prefabObject.ignoreLifespan ? -SoundManager.inst.MusicLength : startTime;
+                            prefabObject.runtimeModifiers.KillTime = prefabObject.ignoreLifespan ? SoundManager.inst.MusicLength : killTime;
                             prefabObject.runtimeModifiers.SetActive(prefabObject.ModifiersActive);
                         }
 
                         if (!runtimePrefabObject)
                             break;
 
-                        runtimePrefabObject.StartTime = prefabObject.StartTime + prefab.offset;
-                        runtimePrefabObject.KillTime = prefabObject.StartTime + prefab.offset + prefabObject.SpawnDuration;
+                        runtimePrefabObject.StartTime = startTime;
+                        runtimePrefabObject.KillTime = killTime;
 
                         if (sort)
                         {
