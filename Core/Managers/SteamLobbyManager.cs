@@ -486,7 +486,9 @@ namespace BetterLegacy.Core.Managers
         public bool IsValidLobby(Lobby lobby)
         {
             var collection = lobby.Data.ToDictionary(x => x.Key, x => x.Value);
-            return collection.ContainsKey("BetterLegacy") && collection.TryGetValue("ModVersion", out string modVersion) && new Version(modVersion) == LegacyPlugin.ModVersion
+            return collection.ContainsKey("BetterLegacy")
+                && (collection.TryGetValue("modVersion", out string modVersion) && new Version(modVersion) == LegacyPlugin.ModVersion
+                || collection.TryGetValue("ModVersion", out string ModVersion) && new Version(ModVersion) == LegacyPlugin.ModVersion)
                 && collection.TryGetValue("ModSnapshot", out string modSnapshot) && modSnapshot == LegacyPlugin.SNAPSHOT_VERSION
                 && (!collection.TryGetValue("LobbyChannel", out string channel) || channel == LobbyChannel);
         }

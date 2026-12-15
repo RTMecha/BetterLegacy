@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -623,7 +624,8 @@ namespace BetterLegacy.Menus.UI.Popups
                         $"Owner: {lobby.Owner.Name} - {lobby.Owner.Id}");
                     if (!SteamLobbyManager.inst.IsValidLobby(lobby))
                     {
-                        SteamLobbyManager.Log($"Lobby is not valid, so cannot join.");
+                        var data = lobby.Data.Select(x => $"{x.Key}={x.Value}").ToArray();
+                        SteamLobbyManager.Log($"Lobby is not valid, so cannot join. Variables: {string.Join(" ", data)}");
                         continue;
                     }
                     var gameObject = Creator.NewUIObject("Lobby", lobbyContent);
