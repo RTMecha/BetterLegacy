@@ -830,6 +830,121 @@ namespace BetterLegacy.Editor.Data.Dialogs
 
                             #endregion
 
+                            #region Timing
+
+                            new LabelsElement("Change Prefab Repeat Count").Init(EditorElement.InitSettings.Default.Parent(parent));
+
+                            new NumberInputElement("1", null, new NumberInputElement.ArrowHandlerInt()
+                            {
+                                standardArrowFunctions = false,
+                                leftArrowClicked = _val =>
+                                {
+                                    if (int.TryParse(_val, out int num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatCount -= num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                middleClicked = _val =>
+                                {
+                                    if (int.TryParse(_val, out int num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatCount = num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                rightArrowClicked = _val =>
+                                {
+                                    if (int.TryParse(_val, out int num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatCount += num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                            }).Init(EditorElement.InitSettings.Default.Parent(parent).Complexity(Complexity.Normal));
+
+                            new LabelsElement("Change Prefab Repeat Offset Time").Init(EditorElement.InitSettings.Default.Parent(parent));
+
+                            new NumberInputElement("0.1", null, new NumberInputElement.ArrowHandlerFloat()
+                            {
+                                standardArrowFunctions = false,
+                                leftArrowClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatOffsetTime -= num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                middleClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatOffsetTime = num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                rightArrowClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.RepeatOffsetTime += num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                            }).Init(EditorElement.InitSettings.Default.Parent(parent).Complexity(Complexity.Normal));
+
+                            new LabelsElement("Change Prefab Speed").Init(EditorElement.InitSettings.Default.Parent(parent));
+
+                            new NumberInputElement("1", null, new NumberInputElement.ArrowHandlerFloat()
+                            {
+                                standardArrowFunctions = false,
+                                leftArrowClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.Speed -= num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                middleClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.Speed = num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                                rightArrowClicked = _val =>
+                                {
+                                    if (float.TryParse(_val, out float num))
+                                        MultiObjectEditor.inst.ForEachPrefabObject((PrefabObject prefabObject) =>
+                                        {
+                                            prefabObject.Speed += num;
+                                            EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
+                                            RTLevel.Current?.UpdatePrefab(prefabObject);
+                                        });
+                                },
+                            }).Init(EditorElement.InitSettings.Default.Parent(parent).Complexity(Complexity.Normal));
+
+                            #endregion
+
                             #region Instance Data
 
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
