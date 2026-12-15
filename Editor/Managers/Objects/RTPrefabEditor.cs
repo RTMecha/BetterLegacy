@@ -979,7 +979,8 @@ namespace BetterLegacy.Editor.Managers
                 if (float.TryParse(_val, out float num))
                 {
                     prefabObject.Speed = num;
-                    NetworkFunction.EditPrefabObject(prefabObject);
+                    RTLevel.Current?.UpdatePrefab(prefabObject); NetworkFunction.EditPrefabObject(prefabObject);
+                    EditorTimeline.inst.RenderTimelineObject(EditorTimeline.inst.GetTimelineObject(prefabObject));
                 }
             });
 
