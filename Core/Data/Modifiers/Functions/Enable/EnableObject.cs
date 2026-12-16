@@ -21,7 +21,7 @@ namespace BetterLegacy.Core.Data.Modifiers.Functions
                 Name += "Tree";
             if (isGroup)
                 Name += "Other";
-            SetupModifier("True", "False");
+            SetupModifier(1, "True", "False");
             if (isGroup)
                 Modifier.values.Add("Object Group");
             if (isTree)
