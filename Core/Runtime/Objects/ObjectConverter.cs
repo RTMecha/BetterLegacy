@@ -700,6 +700,8 @@ namespace BetterLegacy.Core.Runtime.Objects
                     value.y = random.y;
                 }
 
+                if (eventKeyframe.relative && eventKeyframe.values.Length < 2) // basically scale Z is not visible, so treat this keyframe as Vector2 instead of Vector3
+                    value.z = 0f;
                 currentValue = eventKeyframe.relative ? currentValue + value : value;
 
                 if (keyframes.Has(x => x.Time == eventKeyframe.time))
