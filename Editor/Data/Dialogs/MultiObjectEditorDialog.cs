@@ -3171,14 +3171,37 @@ namespace BetterLegacy.Editor.Data.Dialogs
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
 
                             ButtonElement.Label1Button("Convert Colors to Hex Color",
-                                () => MultiObjectEditor.inst.ForEachBeatmapObject(beatmapObject =>
+                                () =>
                                 {
-                                    for (int i = 0; i < beatmapObject.events[3].Count; i++)
-                                        beatmapObject.events[3][i].ConvertToHexColor(beatmapObject.gradientType != GradientType.Normal);
+                                    int objectCount = 0;
+                                    int keyframeCount = 0;
+                                    MultiObjectEditor.inst.ForEachBeatmapObject(beatmapObject =>
+                                    {
+                                        int localKeyframeCount = 0;
+                                        for (int i = 0; i < beatmapObject.events[3].Count; i++)
+                                        {
+                                            var eventKeyframe = beatmapObject.events[3][i];
+                                            if (eventKeyframe.random == 1)
+                                                continue;
+                                            eventKeyframe.ConvertToHexColor(beatmapObject.gradientType != GradientType.Normal);
+                                            localKeyframeCount++;
+                                            keyframeCount++;
+                                        }
 
-                                    var runtime = beatmapObject.GetParentRuntime();
-                                    runtime?.UpdateObject(beatmapObject, ObjectContext.KEYFRAMES);
-                                })).Init(EditorElement.InitSettings.Default.Parent(parent).Rect(RectValues.Default.SizeDelta(0f, 32f)));
+                                        if (localKeyframeCount == 0)
+                                            return;
+                                        var runtime = beatmapObject.GetParentRuntime();
+                                        runtime?.UpdateObject(beatmapObject, ObjectContext.KEYFRAMES);
+                                        objectCount++;
+                                    });
+
+                                    if (keyframeCount == 0)
+                                    {
+                                        EditorManager.inst.DisplayNotification("No color keyframes were converted to hex color.", 1f, EditorManager.NotificationType.Warning);
+                                        return;
+                                    }
+                                    EditorManager.inst.DisplayNotification($"Converted [{keyframeCount}] color keyframes to use hex color in [{objectCount}] objects.", 2f, EditorManager.NotificationType.Success);
+                                }).Init(EditorElement.InitSettings.Default.Parent(parent).Rect(RectValues.Default.SizeDelta(0f, 32f)));
 
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
 
@@ -3248,11 +3271,23 @@ namespace BetterLegacy.Editor.Data.Dialogs
                                     if (!oldNameInput.inputField || !newNameInput.inputField)
                                         return;
 
+                                    int count = 0;
                                     MultiObjectEditor.inst.ForEachTimelineObject(timelineObject =>
                                     {
-                                        if (!timelineObject.isPrefabObject)
-                                            timelineObject.SetName(timelineObject.Name.Replace(oldNameInput.inputField.text, newNameInput.inputField.text));
+                                        if (timelineObject.isPrefabObject)
+                                            return;
+                                        var replace = timelineObject.Name.Replace(oldNameInput.Text, newNameInput.Text);
+                                        if (timelineObject.Name == replace)
+                                            return;
+                                        timelineObject.SetName(replace);
+                                        count++;
                                     });
+                                    if (count == 0)
+                                    {
+                                        EditorManager.inst.DisplayNotification("No names were replaced.", 1f, EditorManager.NotificationType.Warning);
+                                        return;
+                                    }
+                                    EditorManager.inst.DisplayNotification($"Replaced [{oldNameInput.Text}] with [{newNameInput.Text}] in [{count}] objects.", 2f, EditorManager.NotificationType.Success);
                                 }, labelAlignment: TextAnchor.MiddleCenter));
 
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
@@ -3284,11 +3319,22 @@ namespace BetterLegacy.Editor.Data.Dialogs
                                     if (!oldTextInput.inputField || !newTextInput.inputField)
                                         return;
 
+                                    int count = 0;
                                     MultiObjectEditor.inst.ForEachBeatmapObject(beatmapObject =>
                                     {
-                                        beatmapObject.text = beatmapObject.text.Replace(oldTextInput.inputField.text, newTextInput.inputField.text);
+                                        var replace = beatmapObject.text.Replace(oldTextInput.Text, newTextInput.Text);
+                                        if (beatmapObject.text == replace)
+                                            return;
+                                        beatmapObject.text = replace;
                                         RTLevel.Current?.UpdateObject(beatmapObject, ObjectContext.TEXT);
+                                        count++;
                                     });
+                                    if (count == 0)
+                                    {
+                                        EditorManager.inst.DisplayNotification("No text strings were replaced.", 1f, EditorManager.NotificationType.Warning);
+                                        return;
+                                    }
+                                    EditorManager.inst.DisplayNotification($"Replaced [{oldTextInput.Text}] with [{newTextInput.Text}] in [{count}] objects.", 2f, EditorManager.NotificationType.Success);
                                 }, labelAlignment: TextAnchor.MiddleCenter));
 
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
@@ -3320,11 +3366,27 @@ namespace BetterLegacy.Editor.Data.Dialogs
                                     if (!oldTagInput.inputField || !newTagInput.inputField)
                                         return;
 
+                                    int count = 0;
                                     MultiObjectEditor.inst.ForEachModifyable(modifyable =>
                                     {
+                                        bool replaced = false;
                                         for (int i = 0; i < modifyable.Tags.Count; i++)
-                                            modifyable.Tags[i] = modifyable.Tags[i].Replace(oldTagInput.inputField.text, newTagInput.inputField.text);
+                                        {
+                                            var replace = modifyable.Tags[i].Replace(oldTagInput.Text, newTagInput.Text);
+                                            if (modifyable.Tags[i] == replace)
+                                                continue;
+                                            modifyable.Tags[i] = replace;
+                                            replaced = true;
+                                        }
+                                        if (replaced)
+                                            count++;
                                     });
+                                    if (count == 0)
+                                    {
+                                        EditorManager.inst.DisplayNotification("No tags were replaced.", 1f, EditorManager.NotificationType.Warning);
+                                        return;
+                                    }
+                                    EditorManager.inst.DisplayNotification($"Replaced [{oldTagInput.Text}] with [{newTagInput.Text}] in [{count}] objects.", 2f, EditorManager.NotificationType.Success);
                                 }, labelAlignment: TextAnchor.MiddleCenter));
 
                             new SpacerElement().Init(EditorElement.InitSettings.Default.Parent(parent));
@@ -3356,15 +3418,31 @@ namespace BetterLegacy.Editor.Data.Dialogs
                                     if (!oldModifierValueInput.inputField || !newModifierValueInput.inputField)
                                         return;
 
+                                    int count = 0;
                                     MultiObjectEditor.inst.ForEachModifyable(modifyable =>
                                     {
+                                        var replaced = false;
                                         for (int i = 0; i < modifyable.Modifiers.Count; i++)
                                         {
                                             var modifier = modifyable.Modifiers[i];
                                             for (int j = 0; j < modifier.values.Count; j++)
-                                                modifier.values[j] = modifier.values[j].Replace(oldModifierValueInput.inputField.text, newModifierValueInput.inputField.text);
+                                            {
+                                                var replace = modifier.values[j].Replace(oldModifierValueInput.Text, newModifierValueInput.Text);
+                                                if (modifier.values[j] == replace)
+                                                    continue;
+                                                modifier.values[j] = replace;
+                                                replaced = true;
+                                            }
                                         }
+                                        if (replaced)
+                                            count++;
                                     });
+                                    if (count == 0)
+                                    {
+                                        EditorManager.inst.DisplayNotification("No modifier values were replaced.", 1f, EditorManager.NotificationType.Warning);
+                                        return;
+                                    }
+                                    EditorManager.inst.DisplayNotification($"Replaced [{oldModifierValueInput.Text}] with [{newModifierValueInput.Text}] in [{count}] objects.", 2f, EditorManager.NotificationType.Success);
                                 }, labelAlignment: TextAnchor.MiddleCenter));
 
                             break;

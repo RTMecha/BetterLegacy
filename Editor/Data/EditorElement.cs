@@ -1004,6 +1004,16 @@ namespace BetterLegacy.Editor.Data
 
         public InputField inputField;
 
+        public string Text
+        {
+            get => inputField ? inputField.text : null;
+            set
+            {
+                if (inputField)
+                    inputField.text = value;
+            }
+        }
+
         public string placeholder = "Set text...";
 
         public ThemeGroup themeGroup = ThemeGroup.Input_Field;
