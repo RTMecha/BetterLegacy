@@ -254,6 +254,7 @@ namespace BetterLegacy.Core.Runtime
 
             foreach (var parentObject in runtimeObject.ParentObjects)
             {
+                parentObject.spawned = false;
                 var cachedSequences = parentObject.beatmapObject.cachedSequences;
                 if (cachedSequences)
                 {
@@ -335,6 +336,7 @@ namespace BetterLegacy.Core.Runtime
             if (updateParents)
                 foreach (var parentObject in runtimeObject.parentObjects)
                 {
+                    parentObject.spawned = false;
                     var cachedSequences = parentObject.beatmapObject.cachedSequences;
                     if (cachedSequences)
                     {
